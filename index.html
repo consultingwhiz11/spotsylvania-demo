@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spotsylvania County — AI Erosion-Control Compliance Demo</title>
+<style>
+  :root {
+    --navy: #0a1628;
+    --blue: #1a3a6e;
+    --accent: #2563eb;
+    --accent2: #3b82f6;
+    --gold: #f59e0b;
+    --red: #dc2626;
+    --green: #16a34a;
+    --light-green: #22c55e;
+    --gray: #94a3b8;
+    --light: #e2e8f0;
+    --white: #ffffff;
+    --card: #111d35;
+    --card2: #162040;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--navy);
+    color: var(--light);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    background: rgba(10,22,40,0.97);
+    border-bottom: 1px solid rgba(37,99,235,0.3);
+    padding: 0 2rem;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand { display: flex; align-items: center; gap: 0.75rem; }
+  .nav-badge {
+    background: var(--accent);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+  }
+  .nav-brand span { font-size: 0.95rem; font-weight: 600; color: var(--white); }
+  .nav-tabs { display: flex; gap: 0; }
+  .nav-tab {
+    padding: 0 1.1rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    font-size: 0.8rem;
+    color: var(--gray);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+  .nav-tab:hover { color: var(--white); }
+  .nav-tab.active { color: var(--accent2); border-bottom-color: var(--accent2); }
+
+  /* SECTIONS */
+  section { display: none; padding: 2.5rem 2rem; max-width: 1100px; margin: 0 auto; }
+  section.active { display: block; }
+
+  /* HERO — FINE CLOCK */
+  .hero {
+    text-align: center;
+    padding: 3rem 2rem 2rem;
+  }
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-bottom: 0.75rem;
+  }
+  .fine-clock-wrap {
+    display: inline-block;
+    background: linear-gradient(135deg, #3b0000, #1a0000);
+    border: 2px solid var(--red);
+    border-radius: 12px;
+    padding: 2rem 3rem;
+    margin: 1.5rem 0;
+    position: relative;
+    box-shadow: 0 0 40px rgba(220,38,38,0.3);
+  }
+  .fine-clock-wrap::before {
+    content: '⚠ LIVE FINE EXPOSURE METER';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--red);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    padding: 2px 12px;
+    border-radius: 3px;
+    white-space: nowrap;
+  }
+  #fine-display {
+    font-size: 3.5rem;
+    font-weight: 800;
+    color: var(--red);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    font-family: 'Courier New', monospace;
+  }
+  .fine-sub {
+    font-size: 0.8rem;
+    color: #f87171;
+    margin-top: 0.4rem;
+  }
+  .fine-ref {
+    font-size: 0.72rem;
+    color: var(--gray);
+    margin-top: 0.5rem;
+  }
+  .hero h1 {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 span { color: var(--accent2); }
+  .hero p {
+    font-size: 1rem;
+    color: var(--gray);
+    max-width: 680px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 10px;
+    padding: 1.25rem;
+    text-align: center;
+  }
+  .stat-val { font-size: 1.8rem; font-weight: 800; }
+  .stat-val.red { color: var(--red); }
+  .stat-val.gold { color: var(--gold); }
+  .stat-val.blue { color: var(--accent2); }
+  .stat-label { font-size: 0.72rem; color: var(--gray); margin-top: 0.3rem; line-height: 1.4; }
+
+  /* SCORECARD */
+  .section-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 0.4rem;
+  }
+  .section-sub {
+    font-size: 0.85rem;
+    color: var(--gray);
+    margin-bottom: 2rem;
+  }
+  .deq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .deq-card {
+    background: var(--card);
+    border-radius: 10px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .deq-card.fail { border-color: rgba(220,38,38,0.4); }
+  .deq-card.pass { border-color: rgba(22,163,74,0.4); }
+  .deq-card-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 1.2rem;
+  }
+  .deq-card-title.red { color: var(--red); }
+  .deq-card-title.green { color: var(--light-green); }
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .score-label { width: 120px; font-size: 0.82rem; color: var(--light); flex-shrink: 0; }
+  .score-bar-wrap { flex: 1; height: 22px; background: rgba(255,255,255,0.07); border-radius: 4px; overflow: hidden; position: relative; }
+  .score-bar {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 1s ease;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+  .score-bar.fail { background: var(--red); }
+  .score-bar.warn { background: var(--gold); }
+  .score-bar.pass { background: var(--green); }
+  .score-bar.great { background: var(--light-green); }
+  .pass-line {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 2px;
+    background: rgba(255,255,255,0.4);
+    left: 70%;
+  }
+  .pass-line::after {
+    content: '70 (pass)';
+    position: absolute;
+    top: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.6rem;
+    color: rgba(255,255,255,0.5);
+    white-space: nowrap;
+  }
+  .score-num { width: 32px; text-align: right; font-size: 0.82rem; font-weight: 700; flex-shrink: 0; }
+  .score-num.red { color: var(--red); }
+  .score-num.green { color: var(--light-green); }
+  .deq-summary {
+    background: var(--card2);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    font-size: 0.8rem;
+    line-height: 1.6;
+  }
+  .deq-summary.bad { color: #fca5a5; border-left: 3px solid var(--red); padding-left: 1rem; }
+  .deq-summary.good { color: #86efac; border-left: 3px solid var(--light-green); padding-left: 1rem; }
+
+  /* INSPECTION DEMO */
+  .demo-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+  .demo-panel {
+    background: var(--card);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+  .demo-panel-header {
+    padding: 0.9rem 1.25rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .demo-panel-header.old { background: rgba(220,38,38,0.15); color: #f87171; }
+  .demo-panel-header.new { background: rgba(22,163,74,0.15); color: #4ade80; }
+  .demo-panel-body { padding: 1.25rem; }
+  .insp-row {
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    border: 1px solid transparent;
+    position: relative;
+  }
+  .insp-row.flagged { border-color: rgba(220,38,38,0.4); background: rgba(220,38,38,0.06); }
+  .insp-row.ok { border-color: rgba(22,163,74,0.3); background: rgba(22,163,74,0.04); }
+  .insp-row.conflict { border-color: rgba(245,158,11,0.5); background: rgba(245,158,11,0.06); }
+  .insp-icon { font-size: 1rem; flex-shrink: 0; margin-top: 1px; }
+  .insp-text { flex: 1; }
+  .insp-title { font-size: 0.82rem; font-weight: 600; color: var(--white); margin-bottom: 0.2rem; }
+  .insp-detail { font-size: 0.72rem; color: var(--gray); line-height: 1.4; }
+  .insp-badge {
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 3px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+  }
+  .badge-pass { background: rgba(22,163,74,0.2); color: #4ade80; }
+  .badge-fail { background: rgba(220,38,38,0.2); color: #f87171; }
+  .badge-warn { background: rgba(245,158,11,0.2); color: #fbbf24; }
+  .badge-locked { background: rgba(37,99,235,0.2); color: var(--accent2); }
+  .ai-flag {
+    font-size: 0.68rem;
+    background: rgba(220,38,38,0.15);
+    border: 1px solid rgba(220,38,38,0.3);
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: #fca5a5;
+    margin-top: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .ai-note {
+    font-size: 0.68rem;
+    background: rgba(37,99,235,0.1);
+    border: 1px solid rgba(37,99,235,0.3);
+    border-radius: 4px;
+    padding: 4px 8px;
+    color: #93c5fd;
+    margin-top: 0.4rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+    margin-top: 0.75rem;
+  }
+  .action-btn:hover { background: #1d4ed8; }
+  .action-btn.red { background: var(--red); }
+  .action-btn.green { background: var(--green); }
+
+  /* ENFORCEMENT WORKFLOW */
+  .workflow-wrap { position: relative; padding: 1rem 0; }
+  .workflow-step {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 0;
+    position: relative;
+  }
+  .workflow-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: 23px;
+    top: 48px;
+    width: 2px;
+    height: 40px;
+    background: rgba(255,255,255,0.1);
+  }
+  .step-num {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-bottom: 40px;
+  }
+  .step-num.red { background: rgba(220,38,38,0.15); color: var(--red); border: 2px solid rgba(220,38,38,0.3); }
+  .step-num.blue { background: rgba(37,99,235,0.15); color: var(--accent2); border: 2px solid rgba(37,99,235,0.3); }
+  .step-num.green { background: rgba(22,163,74,0.15); color: var(--light-green); border: 2px solid rgba(22,163,74,0.3); }
+  .step-num.gold { background: rgba(245,158,11,0.15); color: var(--gold); border: 2px solid rgba(245,158,11,0.3); }
+  .step-content { flex: 1; padding-top: 0.6rem; }
+  .step-title { font-size: 0.9rem; font-weight: 700; color: var(--white); margin-bottom: 0.3rem; }
+  .step-desc { font-size: 0.78rem; color: var(--gray); line-height: 1.5; }
+  .step-chip {
+    display: inline-block;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 3px;
+    margin-top: 0.4rem;
+  }
+  .chip-auto { background: rgba(37,99,235,0.2); color: var(--accent2); }
+  .chip-human { background: rgba(245,158,11,0.2); color: var(--gold); }
+  .chip-ai { background: rgba(168,85,247,0.2); color: #c084fc; }
+
+  /* ROI */
+  .roi-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .roi-box {
+    border-radius: 10px;
+    padding: 1.75rem;
+  }
+  .roi-box.danger { background: linear-gradient(135deg, rgba(60,0,0,0.6), rgba(30,0,0,0.4)); border: 1px solid rgba(220,38,38,0.4); }
+  .roi-box.safe { background: linear-gradient(135deg, rgba(0,40,20,0.6), rgba(0,20,10,0.4)); border: 1px solid rgba(22,163,74,0.4); }
+  .roi-box-title { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 1.25rem; }
+  .roi-box-title.red { color: var(--red); }
+  .roi-box-title.green { color: var(--light-green); }
+  .roi-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.65rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .roi-item:last-child { border-bottom: none; }
+  .roi-item-label { font-size: 0.82rem; color: var(--light); }
+  .roi-item-val { font-size: 0.9rem; font-weight: 700; }
+  .roi-item-val.red { color: #f87171; }
+  .roi-item-val.green { color: #4ade80; }
+  .roi-item-val.gold { color: var(--gold); }
+  .roi-total {
+    margin-top: 1rem;
+    padding-top: 0.75rem;
+    border-top: 2px solid rgba(255,255,255,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .roi-total-label { font-size: 0.85rem; font-weight: 700; color: var(--white); }
+  .roi-total-val { font-size: 1.3rem; font-weight: 800; }
+  .roi-total-val.red { color: var(--red); }
+  .roi-total-val.green { color: var(--light-green); }
+  .roi-cta {
+    text-align: center;
+    margin-top: 2rem;
+    background: var(--card);
+    border-radius: 12px;
+    padding: 2rem;
+    border: 1px solid rgba(37,99,235,0.3);
+  }
+  .roi-cta h3 { font-size: 1.3rem; font-weight: 700; color: var(--white); margin-bottom: 0.5rem; }
+  .roi-cta p { font-size: 0.85rem; color: var(--gray); margin-bottom: 1.25rem; }
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, var(--accent), #1d4ed8);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 0.85rem 2rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .cta-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 28px rgba(37,99,235,0.5); }
+
+  /* NOTIFICATION TOAST */
+  #toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    background: var(--card2);
+    border: 1px solid rgba(37,99,235,0.4);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    font-size: 0.8rem;
+    max-width: 300px;
+    z-index: 200;
+    display: none;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+  #toast.show { display: block; }
+  .toast-title { font-weight: 700; color: var(--white); margin-bottom: 0.25rem; font-size: 0.82rem; }
+  .toast-body { color: var(--gray); line-height: 1.4; }
+
+  /* SLIDE LOGO */
+  .slide-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .slide-logo span { font-size: 0.8rem; font-weight: 600; color: var(--gray); }
+  .slide-logo .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--gray); }
+
+  /* UTILITY */
+  .mt1 { margin-top: 1rem; }
+  .mt2 { margin-top: 2rem; }
+  .flex { display: flex; align-items: center; }
+  .gap1 { gap: 1rem; }
+  .tag {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 3px;
+    display: inline-block;
+  }
+  .tag.source { background: rgba(255,255,255,0.06); color: var(--gray); }
+
+  @media (max-width: 700px) {
+    .stats-row { grid-template-columns: 1fr 1fr; }
+    .deq-grid { grid-template-columns: 1fr; }
+    .demo-wrap { grid-template-columns: 1fr; }
+    .roi-split { grid-template-columns: 1fr; }
+    nav { overflow-x: auto; }
+    #fine-display { font-size: 2.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">
+    <span>Spotsylvania County — Cogent</span>
+    <div class="nav-badge">AI Demo</div>
+  </div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" onclick="showTab('overview')">Overview</div>
+    <div class="nav-tab" onclick="showTab('scorecard')">DEQ Scorecard</div>
+    <div class="nav-tab" onclick="showTab('inspection')">AI Inspection</div>
+    <div class="nav-tab" onclick="showTab('enforcement')">Enforcement</div>
+    <div class="nav-tab" onclick="showTab('roi')">ROI</div>
+  </div>
+</nav>
+
+<!-- ======== OVERVIEW ======== -->
+<section id="overview" class="active">
+  <div class="hero">
+    <div class="slide-logo">
+      <span>Cogent (powered by ConsultingWhiz)</span><div class="dot"></div><span>Prepared for Spotsylvania County</span>
+    </div>
+    <div class="hero-label">Since the DEQ audit notice was issued, Spotsylvania's potential fine exposure has reached:</div>
+    <div class="fine-clock-wrap">
+      <div id="fine-display">$0.00</div>
+      <div class="fine-sub">at the statutory maximum of $5,000 per day per violation</div>
+      <div class="fine-ref">Source: Virginia DEQ audit finding + Virginia Code § 62.1-44.15:34</div>
+    </div>
+    <h1>Spotsylvania Can Stop This Clock.<br><span>Today.</span></h1>
+    <p>A Virginia DEQ audit scored the County's erosion and sediment-control program below the 70-point passing threshold in all four categories. The fix is a workflow problem — and workflow problems are exactly what AI is built to solve.</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-val red">4/4</div>
+      <div class="stat-label">Categories failed in the DEQ audit</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val red">0</div>
+      <div class="stat-label">Score in Enforcement — the category that triggers fines</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val gold">13</div>
+      <div class="stat-label">Active projects cited with deficiencies</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-val blue">$1.8M</div>
+      <div class="stat-label">Annual fine ceiling at statutory maximum</div>
+    </div>
+  </div>
+  <div style="margin-top:2rem; background: var(--card); border-radius: 10px; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.07);">
+    <div style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color: var(--accent2); margin-bottom:0.75rem;">What the DEQ audit actually found</div>
+    <p style="font-size:0.85rem; color: var(--gray); line-height:1.7;">
+      Recurring site problems were repeatedly noted on inspection reports — and then marked <strong style="color:#f87171">Pass</strong>. Some failures had no enforcement follow-up at all. The root cause: there was no system enforcing consistency. An inspector could log a deficiency, mark the site passing anyway, and no escalation ever fired. That is what scored the County a <strong style="color:#f87171">zero in Enforcement</strong> and put the program at risk of state takeover.
+    </p>
+    <p style="font-size:0.85rem; color: var(--gray); line-height:1.7; margin-top:0.75rem;">
+      <strong style="color:var(--white);">The Cogent (powered by ConsultingWhiz) solution</strong> closes that gap with rules the AI enforces every time, on every site, with every inspector — so a recurring deficiency can never be logged as a Pass, and every failed item creates an enforcement ticket automatically.
+    </p>
+  </div>
+  <div style="margin-top:1rem; text-align:center;">
+    <button class="action-btn" onclick="showTab('scorecard')">See the Scorecard →</button>
+  </div>
+</section>
+
+<!-- ======== SCORECARD ======== -->
+<section id="scorecard">
+  <div class="slide-logo">
+    <span>Cogent (powered by ConsultingWhiz)</span><div class="dot"></div><span>DEQ Audit Scorecard</span>
+  </div>
+  <div class="section-title">DEQ Audit: Before vs. After AI</div>
+  <div class="section-sub">Virginia DEQ requires a minimum 70 points in all four categories. Current status: failed in every category. <span class="tag source">Source: Virginia DEQ Corrective Action Letter</span></div>
+
+  <div class="deq-grid">
+    <!-- CURRENT STATE -->
+    <div class="deq-card fail">
+      <div class="deq-card-title red">⚠ Current State — FAILED</div>
+
+      <div class="score-row">
+        <div class="score-label">Administration</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar fail" id="bar-admin-now" style="width:55%">55</div>
+          <div class="pass-line"></div>
+        </div>
+        <div class="score-num red">55</div>
+      </div>
+
+      <div class="score-row">
+        <div class="score-label">Plan Reviews</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar fail" id="bar-plan-now" style="width:35%">35</div>
+          <div class="pass-line"></div>
+        </div>
+        <div class="score-num red">35</div>
+      </div>
+
+      <div class="score-row">
+        <div class="score-label">Inspections</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar fail" id="bar-insp-now" style="width:25%">25</div>
+          <div class="pass-line"></div>
+        </div>
+        <div class="score-num red">25</div>
+      </div>
+
+      <div class="score-row">
+        <div class="score-label">Enforcement</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar fail" id="bar-enf-now" style="width:2%"></div>
+          <div class="pass-line"></div>
+        </div>
+        <div class="score-num red">0</div>
+      </div>
+
+      <div class="deq-summary bad">
+        All four categories fall below the 70-point pass threshold. The 0 in Enforcement means no documented follow-through on any failed inspection — the single highest-risk finding in the audit.
+      </div>
+    </div>
+
+    <!-- AI STATE -->
+    <div class="deq-card pass">
+      <div class="deq-card-title green">✓ AI-Enabled Target State</div>
+
+      <div class="score-row">
+        <div class="score-label">Administration</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar great" id="bar-admin-ai" style="width:85%">85</div>
+          <div class="pass-line"></div>
+        </div>
+        <div class="score-num green">85</div>
+      </div>
+
+      <div class="score-row">
+        <div class="score-label">Plan Reviews</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar great" id="bar-plan-ai" style="width:80%">80</div>
+          <div class="pass-line"></div>
+        </div>
+        <div class="score-num green">80</div>
+      </div>
+
+      <div class="score-row">
+        <div class="score-label">Inspections</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar great" id="bar-insp-ai" style="width:90%">90</div>
+          <div class="pass-line"></div>
+        </div>
+        <div class="score-num green">90</div>
+      </div>
+
+      <div class="score-row">
+        <div class="score-label">Enforcement</div>
+        <div class="score-bar-wrap">
+          <div class="score-bar great" id="bar-enf-ai" style="width:82%">82</div>
+          <div class="pass-line"></div>
+        </div>
+        <div class="score-num green">82</div>
+      </div>
+
+      <div class="deq-summary good">
+        AI-enforced checklists make the inconsistency that caused the zero in Enforcement impossible. Every deficiency auto-creates a tracked enforcement record. Passing scores in all four categories, program authority protected.
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem; background: var(--card); border-radius:10px; padding:1.25rem; border: 1px solid rgba(255,255,255,0.07);">
+    <div style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray); margin-bottom:0.75rem;">How each category gets fixed</div>
+    <div style="display:grid; grid-template-columns: repeat(2,1fr); gap:0.75rem;">
+      <div style="font-size:0.78rem; line-height:1.5; color:var(--gray);">
+        <strong style="color:var(--white);">Administration (55→85)</strong><br>
+        Standardized digital SOPs, automated doc version control, role-based access so any auditor can pull the full record in seconds.
+      </div>
+      <div style="font-size:0.78rem; line-height:1.5; color:var(--gray);">
+        <strong style="color:var(--white);">Plan Reviews (35→80)</strong><br>
+        AI completeness checker flags missing E&S controls at submission — before the review clock starts, not after.
+      </div>
+      <div style="font-size:0.78rem; line-height:1.5; color:var(--gray);">
+        <strong style="color:var(--white);">Inspections (25→90)</strong><br>
+        Structured digital checklists with AI consistency validation. Marking a recurring deficiency as Pass is system-blocked.
+      </div>
+      <div style="font-size:0.78rem; line-height:1.5; color:var(--gray);">
+        <strong style="color:var(--white);">Enforcement (0→82)</strong><br>
+        Every failed item auto-creates a tracked enforcement ticket with an escalation timer. Nothing falls through.
+      </div>
+    </div>
+  </div>
+  <div style="margin-top:1rem; text-align:center;">
+    <button class="action-btn" onclick="showTab('inspection')">See the AI Inspection Tool →</button>
+  </div>
+</section>
+
+<!-- ======== INSPECTION DEMO ======== -->
+<section id="inspection">
+  <div class="slide-logo">
+    <span>Cogent (powered by ConsultingWhiz)</span><div class="dot"></div><span>AI Inspection Tool — Live Demo</span>
+  </div>
+  <div class="section-title">This Is What Broke the Program</div>
+  <div class="section-sub">The DEQ audit found recurring deficiencies logged on inspection reports — then marked "Pass." The AI makes that impossible.</div>
+
+  <div class="demo-wrap">
+    <!-- OLD WAY -->
+    <div class="demo-panel">
+      <div class="demo-panel-header old">⚠ Today — Paper / Manual Process</div>
+      <div class="demo-panel-body">
+        <div style="font-size:0.72rem; color:var(--gray); margin-bottom:1rem;">Site: Jefferson Commerce Center | Inspector: Dep. Williams | Date: Jun 18</div>
+
+        <div class="insp-row flagged">
+          <div class="insp-icon">🔴</div>
+          <div class="insp-text">
+            <div class="insp-title">Silt fence failure — 3rd consecutive inspection</div>
+            <div class="insp-detail">Fence breached at NW corner, sediment leaving site. Previously noted Jun 4 and Jun 11.</div>
+          </div>
+          <div class="insp-badge badge-pass">PASS ✓</div>
+        </div>
+
+        <div class="insp-row">
+          <div class="insp-icon">🟡</div>
+          <div class="insp-text">
+            <div class="insp-title">Inlet protection missing at Catch Basin #4</div>
+            <div class="insp-detail">No silt bag or protection device installed.</div>
+          </div>
+          <div class="insp-badge badge-warn">NOTE</div>
+        </div>
+
+        <div class="insp-row">
+          <div class="insp-icon">🟢</div>
+          <div class="insp-text">
+            <div class="insp-title">Stabilized construction entrance</div>
+            <div class="insp-detail">Stone pad in place, adequate width.</div>
+          </div>
+          <div class="insp-badge badge-pass">PASS ✓</div>
+        </div>
+
+        <div class="insp-row flagged">
+          <div class="insp-icon">🔴</div>
+          <div class="insp-text">
+            <div class="insp-title">Perimeter controls insufficient — SW corner</div>
+            <div class="insp-detail">No enforcement action recorded. No follow-up assigned.</div>
+          </div>
+          <div class="insp-badge badge-pass">PASS ✓</div>
+        </div>
+
+        <div style="background:rgba(220,38,38,0.08); border:1px solid rgba(220,38,38,0.3); border-radius:6px; padding:0.9rem; margin-top:1rem;">
+          <div style="font-size:0.75rem; font-weight:700; color:var(--red); margin-bottom:0.4rem;">⚠ What the DEQ auditor saw</div>
+          <div style="font-size:0.75rem; color:#fca5a5; line-height:1.5;">
+            "Recurring deficiencies repeatedly marked Pass. No enforcement action documented. Enforcement score: 0/100."
+          </div>
+        </div>
+
+        <button class="action-btn red" onclick="runAIDemoBlock()">Run AI Check on This Report →</button>
+      </div>
+    </div>
+
+    <!-- AI WAY -->
+    <div class="demo-panel">
+      <div class="demo-panel-header new">✓ With AI — ConsultingWhiz System</div>
+      <div class="demo-panel-body">
+        <div style="font-size:0.72rem; color:var(--gray); margin-bottom:1rem;">Site: Jefferson Commerce Center | Inspector: Dep. Williams | Date: Jun 18</div>
+
+        <div class="insp-row conflict" id="ai-row-1">
+          <div class="insp-icon">🔴</div>
+          <div class="insp-text">
+            <div class="insp-title">Silt fence failure — 3rd consecutive inspection</div>
+            <div class="insp-detail">Fence breached at NW corner, sediment leaving site.</div>
+            <div class="ai-flag" id="ai-flag-1" style="display:none">
+              🤖 <strong>AI BLOCK:</strong> Cannot mark Pass — this deficiency has been open for 14 days. Enforcement ticket auto-created. Supervisor notification sent.
+            </div>
+          </div>
+          <div class="insp-badge badge-locked" id="ai-badge-1">PENDING AI</div>
+        </div>
+
+        <div class="insp-row ok">
+          <div class="insp-icon">🟡</div>
+          <div class="insp-text">
+            <div class="insp-title">Inlet protection missing at Catch Basin #4</div>
+            <div class="insp-detail">No silt bag or protection device installed.</div>
+            <div class="ai-note" id="ai-note-2" style="display:none">🤖 Enforcement ticket #ENF-2024-0618-002 created. 72-hr contractor notice scheduled.</div>
+          </div>
+          <div class="insp-badge badge-fail">FAIL — Ticket Created</div>
+        </div>
+
+        <div class="insp-row ok">
+          <div class="insp-icon">🟢</div>
+          <div class="insp-text">
+            <div class="insp-title">Stabilized construction entrance</div>
+            <div class="insp-detail">Stone pad in place, adequate width.</div>
+          </div>
+          <div class="insp-badge badge-pass">PASS ✓</div>
+        </div>
+
+        <div class="insp-row conflict" id="ai-row-4">
+          <div class="insp-icon">🔴</div>
+          <div class="insp-text">
+            <div class="insp-title">Perimeter controls insufficient — SW corner</div>
+            <div class="insp-detail">No enforcement action recorded.</div>
+            <div class="ai-flag" id="ai-flag-4" style="display:none">
+              🤖 <strong>AI BLOCK:</strong> Deficiency requires enforcement follow-up before site can pass. Ticket #ENF-2024-0618-003 auto-created with 5-day escalation.
+            </div>
+          </div>
+          <div class="insp-badge badge-locked" id="ai-badge-4">PENDING AI</div>
+        </div>
+
+        <div id="ai-result-box" style="background:rgba(22,163,74,0.06); border:1px solid rgba(22,163,74,0.3); border-radius:6px; padding:0.9rem; margin-top:1rem; display:none">
+          <div style="font-size:0.75rem; font-weight:700; color:var(--light-green); margin-bottom:0.4rem;">✓ AI Enforcement Review Complete</div>
+          <div style="font-size:0.75rem; color:#86efac; line-height:1.5;">
+            2 enforcement tickets created automatically. Supervisor notified. Contractor notices scheduled. Inspection report locked for compliance review. DEQ audit trail updated.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem; background:var(--card); border-radius:10px; padding:1.25rem; border:1px solid rgba(255,255,255,0.07);">
+    <div style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--gray); margin-bottom:0.6rem;">The Rule the AI Enforces</div>
+    <p style="font-size:0.82rem; color:var(--gray); line-height:1.6;">
+      Any deficiency open for more than one inspection cycle <strong style="color:var(--white)">cannot be submitted as Pass</strong>. The AI checks every inspection report against site history before the inspector can submit. A recurring deficiency auto-creates an enforcement ticket and notifies a supervisor — with no manual step required and no way to bypass.
+    </p>
+  </div>
+  <div style="margin-top:1rem; text-align:center;">
+    <button class="action-btn" onclick="showTab('enforcement')">See the Enforcement Workflow →</button>
+  </div>
+</section>
+
+<!-- ======== ENFORCEMENT ======== -->
+<section id="enforcement">
+  <div class="slide-logo">
+    <span>Cogent (powered by ConsultingWhiz)</span><div class="dot"></div><span>Enforcement Workflow</span>
+  </div>
+  <div class="section-title">The Missing Workflow — Built In</div>
+  <div class="section-sub">The DEQ audit scored Enforcement at 0/100 because there was no documented follow-through on failed items. This is the system that makes that impossible.</div>
+
+  <div style="display:grid; grid-template-columns: 1.2fr 1fr; gap:1.5rem;">
+    <div>
+      <div class="workflow-wrap">
+        <div class="workflow-step">
+          <div class="step-num blue">1</div>
+          <div class="step-content">
+            <div class="step-title">Inspector Submits Field Report</div>
+            <div class="step-desc">Inspector completes standardized digital checklist on tablet or phone at the site. Every item has a defined pass/fail criterion — no subjective judgment on critical items.</div>
+            <span class="step-chip chip-auto">Automated</span>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num red">2</div>
+          <div class="step-content">
+            <div class="step-title">AI Consistency Check Fires Instantly</div>
+            <div class="step-desc">AI cross-references the report against all prior inspections on the same site. Any deficiency previously logged triggers a hard block on Pass — report cannot submit until resolved or supervisor override is logged.</div>
+            <span class="step-chip chip-ai">AI-Enforced</span>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num gold">3</div>
+          <div class="step-content">
+            <div class="step-title">Enforcement Ticket Auto-Created</div>
+            <div class="step-desc">Every failed item generates a tracked enforcement record: site ID, deficiency type, date, inspector, and a countdown to required contractor notice (72 hrs) and escalation (5 days). Nothing is unnamed or unassigned.</div>
+            <span class="step-chip chip-auto">Automated</span>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num blue">4</div>
+          <div class="step-content">
+            <div class="step-title">Supervisor & Contractor Notifications</div>
+            <div class="step-desc">Supervisor gets an instant alert. Contractor gets a documented notice via email and/or certified-mail draft. The AI tracks delivery and logs it for the DEQ audit trail — no manual recordkeeping.</div>
+            <span class="step-chip chip-auto">Automated</span> <span class="step-chip chip-human" style="margin-left:4px">Human Review</span>
+          </div>
+        </div>
+        <div class="workflow-step">
+          <div class="step-num green">5</div>
+          <div class="step-content">
+            <div class="step-title">DEQ-Ready Audit Trail Generated</div>
+            <div class="step-desc">Every inspection, every ticket, every notice, every resolution — exported to DEQ format automatically. When an auditor asks for records, the response is a button click, not a file-cabinet search.</div>
+            <span class="step-chip chip-ai">AI-Generated</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div style="background:var(--card); border-radius:10px; padding:1.25rem; border:1px solid rgba(255,255,255,0.07); margin-bottom:1rem;">
+        <div style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent2); margin-bottom:0.75rem;">Live Enforcement Dashboard</div>
+
+        <div style="background:rgba(255,255,255,0.03); border-radius:6px; padding:0.75rem; margin-bottom:0.6rem; border:1px solid rgba(220,38,38,0.3);">
+          <div style="font-size:0.68rem; color:#f87171; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">🔴 OVERDUE — 8 days</div>
+          <div style="font-size:0.8rem; font-weight:600; color:var(--white); margin:0.25rem 0;">Jefferson Commerce — Silt Fence NW</div>
+          <div style="font-size:0.7rem; color:var(--gray);">Inspector: Williams · Supervisor: Nguyen · Contractor: Riverside LLC</div>
+          <div style="font-size:0.68rem; margin-top:0.4rem; color:#fbbf24;">⏱ Escalation to Program Manager in 2 hours</div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.03); border-radius:6px; padding:0.75rem; margin-bottom:0.6rem; border:1px solid rgba(245,158,11,0.3);">
+          <div style="font-size:0.68rem; color:#fbbf24; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">🟡 OPEN — 3 days</div>
+          <div style="font-size:0.8rem; font-weight:600; color:var(--white); margin:0.25rem 0;">Data Center Parcel C — Inlet Protection</div>
+          <div style="font-size:0.7rem; color:var(--gray);">Inspector: Martinez · Supervisor: Chen</div>
+          <div style="font-size:0.68rem; margin-top:0.4rem; color:var(--gray);">Contractor notice sent Jun 15. Response due Jun 22.</div>
+        </div>
+
+        <div style="background:rgba(255,255,255,0.03); border-radius:6px; padding:0.75rem; border:1px solid rgba(22,163,74,0.3);">
+          <div style="font-size:0.68rem; color:#4ade80; font-weight:700; text-transform:uppercase; letter-spacing:0.08em;">✓ RESOLVED</div>
+          <div style="font-size:0.8rem; font-weight:600; color:var(--white); margin:0.25rem 0;">Route 17 Corridor — Perimeter Berm</div>
+          <div style="font-size:0.7rem; color:var(--gray);">Resolved Jun 16 · Verification inspection logged · DEQ record updated</div>
+        </div>
+      </div>
+
+      <div style="background:var(--card); border-radius:10px; padding:1.25rem; border:1px solid rgba(255,255,255,0.07);">
+        <div style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent2); margin-bottom:0.75rem;">This Month's Compliance Score</div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:0.75rem;">
+          <div style="text-align:center; background:rgba(22,163,74,0.08); border-radius:6px; padding:0.75rem;">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--light-green);">94%</div>
+            <div style="font-size:0.7rem; color:var(--gray);">Inspections submitted on-time</div>
+          </div>
+          <div style="text-align:center; background:rgba(22,163,74,0.08); border-radius:6px; padding:0.75rem;">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--light-green);">100%</div>
+            <div style="font-size:0.7rem; color:var(--gray);">Failed items with enforcement tickets</div>
+          </div>
+          <div style="text-align:center; background:rgba(22,163,74,0.08); border-radius:6px; padding:0.75rem;">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--light-green);">0</div>
+            <div style="font-size:0.7rem; color:var(--gray);">Recurring deficiencies marked Pass</div>
+          </div>
+          <div style="text-align:center; background:rgba(37,99,235,0.08); border-radius:6px; padding:0.75rem;">
+            <div style="font-size:1.8rem; font-weight:800; color:var(--accent2);">3 min</div>
+            <div style="font-size:0.7rem; color:var(--gray);">To generate DEQ audit package</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1rem; text-align:center;">
+    <button class="action-btn" onclick="showTab('roi')">See the ROI →</button>
+  </div>
+</section>
+
+<!-- ======== ROI ======== -->
+<section id="roi">
+  <div class="slide-logo">
+    <span>Cogent (powered by ConsultingWhiz)</span><div class="dot"></div><span>Return on Investment</span>
+  </div>
+  <div class="section-title">The Delay Is the Expense</div>
+  <div class="section-sub">Every month the County waits, fine exposure accumulates and efficiency savings are lost. The fee to fix this is a fraction of what's at stake.</div>
+
+  <div class="roi-split">
+    <div class="roi-box danger">
+      <div class="roi-box-title red">💸 Cost of Inaction (Per Year)</div>
+      <div class="roi-item">
+        <div class="roi-item-label">Fine exposure — DEQ statutory max</div>
+        <div class="roi-item-val red">up to $1.8M</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-item-label">Fine exposure — per day, per violation</div>
+        <div class="roi-item-val red">$5,000/day</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-item-label">Program revocation risk</div>
+        <div class="roi-item-val red">State takeover</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-item-label">Forgone efficiency savings</div>
+        <div class="roi-item-val red">~$150K/yr</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-item-label">Reputational exposure (data-center scrutiny)</div>
+        <div class="roi-item-val red">High</div>
+      </div>
+      <div class="roi-total">
+        <div class="roi-total-label">Combined exposure</div>
+        <div class="roi-total-val red">$1.95M+</div>
+      </div>
+      <div style="font-size:0.7rem; color:var(--gray); margin-top:0.75rem; line-height:1.5;">
+        Fine figures are the statutory ceiling; actual fine depends on DEQ enforcement discretion. Source: Virginia Code § 62.1-44.15:34, County DEQ corrective action letter, ConsultingWhiz conservative model.
+      </div>
+    </div>
+
+    <div class="roi-box safe">
+      <div class="roi-box-title green">✓ With the AI Solution</div>
+      <div class="roi-item">
+        <div class="roi-item-label">Fine and revocation risk</div>
+        <div class="roi-item-val green">Eliminated</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-item-label">DEQ audit score (all 4 categories)</div>
+        <div class="roi-item-val green">Passing (70+)</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-item-label">Enforcement documentation</div>
+        <div class="roi-item-val green">100% automated</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-item-label">Inspector time on admin</div>
+        <div class="roi-item-val green">↓ ~40%</div>
+      </div>
+      <div class="roi-item">
+        <div class="roi-item-label">Time to produce DEQ audit package</div>
+        <div class="roi-item-val green">3 minutes</div>
+      </div>
+      <div class="roi-total">
+        <div class="roi-total-label">Our investment ask</div>
+        <div class="roi-total-val green">A fraction of this</div>
+      </div>
+      <div style="font-size:0.7rem; color:var(--gray); margin-top:0.75rem; line-height:1.5;">
+        Phase 1 (Opportunity Assessment) begins under Spotsylvania's small-purchase authority — one quote, no formal RFP required, a department sponsor can initiate it today.
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem; background:var(--card); border-radius:10px; padding:1.25rem; border:1px solid rgba(255,255,255,0.07);">
+    <div style="font-size:0.75rem; font-weight:700; letter-spacing:0.1em; text-transform:uppercase; color:var(--accent2); margin-bottom:0.75rem;">How Spotsylvania Can Start Today — No RFP Required</div>
+    <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:1rem;">
+      <div style="background:rgba(37,99,235,0.08); border-radius:8px; padding:1rem;">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--accent2); margin-bottom:0.4rem;">Option 1 — Fastest</div>
+        <div style="font-size:0.78rem; color:var(--light); line-height:1.5;">Small-purchase authority under §2-8(a): under $10,000, one quote, department sponsor initiates. Start this week.</div>
+      </div>
+      <div style="background:rgba(37,99,235,0.08); border-radius:8px; padding:1rem;">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--accent2); margin-bottom:0.4rem;">Option 2 — Sole Source</div>
+        <div style="font-size:0.78rem; color:var(--light); line-height:1.5;">§2-9(h) sole source award for proprietary AI methodology + County systems integration. Defensible, 10-day public notice.</div>
+      </div>
+      <div style="background:rgba(37,99,235,0.08); border-radius:8px; padding:1rem;">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--accent2); margin-bottom:0.4rem;">Option 3 — Cooperative</div>
+        <div style="font-size:0.78rem; color:var(--light); line-height:1.5;">Off an existing cooperative contract (GSA, NASPO, OMNIA) — no solicitation required. ConsultingWhiz completing eVA + SWaM registration now.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="roi-cta">
+    <h3>The Clock Is Running. The Path Is Clear.</h3>
+    <p>Spotsylvania doesn't need a months-long RFP to fix a documented, urgent compliance gap. Phase 1 is a fixed-fee diagnostic that validates every number in this brief against live County data — and delivers a funded, prioritized roadmap. It can start this week.</p>
+    <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+      <button class="cta-btn" onclick="showToast()">
+        📅 Schedule Phase 1 Kick-Off
+      </button>
+      <button class="cta-btn" style="background:linear-gradient(135deg,#166534,#14532d); box-shadow:0 4px 20px rgba(22,163,74,0.3);" onclick="showTab('overview')">
+        ↩ Back to Overview
+      </button>
+    </div>
+    <div style="margin-top:1.5rem; padding-top:1.25rem; border-top:1px solid rgba(255,255,255,0.07); display:flex; justify-content:center; gap:2rem; flex-wrap:wrap;">
+      <div style="text-align:center;">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--white);">ConsultingWhiz</div>
+        <div style="font-size:0.7rem; color:var(--gray);">mikela@consultingwhiz.com</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--white);">Prepared for</div>
+        <div style="font-size:0.7rem; color:var(--gray);">Spotsylvania County, Virginia</div>
+      </div>
+      <div style="text-align:center;">
+        <div style="font-size:0.75rem; font-weight:700; color:var(--white);">Date</div>
+        <div style="font-size:0.7rem; color:var(--gray);">June 2026</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOAST -->
+<div id="toast">
+  <div class="toast-title">📬 Phase 1 Request Submitted</div>
+  <div class="toast-body">ConsultingWhiz will follow up within one business day to confirm the kick-off meeting and send a Phase 1 engagement letter.</div>
+</div>
+
+<script>
+  // Fine clock — starts from June 10 audit date estimate
+  const DAILY_FINE = 5000;
+  const START_DATE = new Date('2026-06-10T00:00:00');
+
+  function updateFine() {
+    const now = new Date();
+    const ms = now - START_DATE;
+    const days = ms / (1000 * 60 * 60 * 24);
+    const amount = days * DAILY_FINE;
+    const formatted = '$' + amount.toLocaleString('en-US', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+    document.getElementById('fine-display').textContent = formatted;
+  }
+  updateFine();
+  setInterval(updateFine, 100);
+
+  // Tab navigation
+  function showTab(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const tabs = ['overview','scorecard','inspection','enforcement','roi'];
+    const idx = tabs.indexOf(id);
+    document.querySelectorAll('.nav-tab')[idx].classList.add('active');
+    window.scrollTo(0,0);
+  }
+
+  // AI inspection demo interaction
+  let demoRun = false;
+  function runAIDemoBlock() {
+    if (demoRun) return;
+    demoRun = true;
+    showTab('inspection');
+    setTimeout(() => {
+      document.getElementById('ai-flag-1').style.display = 'flex';
+      document.getElementById('ai-badge-1').textContent = '🚫 BLOCKED';
+      document.getElementById('ai-badge-1').className = 'insp-badge badge-fail';
+    }, 600);
+    setTimeout(() => {
+      document.getElementById('ai-note-2').style.display = 'flex';
+    }, 1200);
+    setTimeout(() => {
+      document.getElementById('ai-flag-4').style.display = 'flex';
+      document.getElementById('ai-badge-4').textContent = '🚫 BLOCKED';
+      document.getElementById('ai-badge-4').className = 'insp-badge badge-fail';
+    }, 1800);
+    setTimeout(() => {
+      document.getElementById('ai-result-box').style.display = 'block';
+    }, 2400);
+  }
+
+  // Toast
+  function showToast() {
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+</script>
+</body>
+</html>
